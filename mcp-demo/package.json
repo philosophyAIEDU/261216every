@@ -1,0 +1,15 @@
+{
+  "name": "modu-ai-mcp-demo",
+  "version": "1.0.0",
+  "description": "모두의 AI 공공 기능이 MCP로 열린다면 — 시연용 가상 MCP 서버 (가상 데이터)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.0",
+    "zod": "^3.23.8"
+  }
+}

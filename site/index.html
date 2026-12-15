@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두의 AI 개선 시안 — 무엇을 도와드릴까요?</title>
+<meta name="description" content="모두의 AI 개선 방향을 설명하기 위한 가상 UI 시안 (필로소피 AI 교육). 실제 서비스와 연결되어 있지 않습니다.">
+<style>
+  :root {
+    --p: #6E55B6; --p2: #876ECB; --p3: #AF99E4; --pl: #E0D5F9; --bg: #F7F4FE; --card: #fff; --line: #D9CFF0;
+    --ink: #271D3B; --sub: #544870; --mut: #857A9C;
+    --ok: #4F7F27; --okbg: #EEF5E4; --soon: #876ECB; --soonbg: #F1ECFC; --self: #C8692E; --selfbg: #FCEFE5;
+    --r: 16px; --fs: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: var(--fs); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.5; word-break: keep-all; }
+  button { font: inherit; cursor: pointer; }
+  a { color: inherit; }
+  .banner { position: sticky; top: 0; z-index: 20; background: #C8692E; color: #fff; text-align: center; font-size: .9rem; font-weight: 700; padding: .5rem 1rem; }
+  header { max-width: 1120px; margin: 0 auto; padding: 1.1rem 1.5rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .brand { font-weight: 900; font-size: 1.35rem; color: var(--p); text-decoration: none; }
+  .tag { font-size: .75rem; font-weight: 700; color: var(--p); background: var(--pl); padding: .15rem .6rem; border-radius: 999px; }
+  nav { display: flex; gap: .4rem; margin-left: auto; flex-wrap: wrap; }
+  nav a { text-decoration: none; font-weight: 700; color: var(--sub); padding: .45rem .9rem; border-radius: 999px; }
+  nav a.on { background: var(--p); color: #fff; }
+  .toggle { display: flex; align-items: center; gap: .5rem; font-weight: 700; color: var(--sub); background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: .4rem .9rem; }
+  .toggle .sw { width: 2.4rem; height: 1.35rem; border-radius: 999px; background: #ccc; position: relative; transition: background .2s; }
+  .toggle .sw::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: #fff; transition: left .2s; }
+  .toggle[aria-pressed="true"] .sw { background: var(--ok); }
+  .toggle[aria-pressed="true"] .sw::after { left: 1.2rem; }
+  main { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+  .view { display: none; }
+  .view.on { display: block; }
+  h1 { font-size: 2.6rem; margin: 1.5rem 0 .2rem; color: var(--p); letter-spacing: -.03em; }
+  .lead { color: var(--sub); font-size: 1.15rem; margin: 0 0 1.4rem; }
+  .ask { display: flex; gap: .6rem; }
+  .ask input { flex: 1; min-width: 0; font: inherit; font-size: 1.15rem; padding: 1rem 1.2rem; border: 2px solid var(--p2); border-radius: var(--r); outline: none; background: #fff; }
+  .ask input:focus { border-color: var(--p); box-shadow: 0 0 0 4px var(--pl); }
+  .btn { border: 0; border-radius: var(--r); background: var(--p); color: #fff; font-weight: 800; padding: 0 1.4rem; font-size: 1.05rem; }
+  .btn.ghost { background: #fff; color: var(--p); border: 2px solid var(--p2); }
+  .btn.mic { width: 3.6rem; padding: 0; font-size: 1.4rem; }
+  .btn.mic.rec { background: var(--self); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .6; } }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; }
+  .chip { border: 1.5px solid var(--line); background: #fff; color: var(--sub); font-weight: 700; padding: .4rem .9rem; border-radius: 999px; font-size: .95rem; }
+  .chip:hover, .chip.on { background: var(--p); border-color: var(--p); color: #fff; }
+  .bigex { display: none; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1rem; }
+  .bigex button { text-align: left; background: #fff; border: 2px solid var(--p2); border-radius: var(--r); padding: 1rem 1.2rem; font-weight: 800; color: var(--ink); }
+  .steps { display: none; gap: 1.2rem; margin: 1.6rem 0 0; padding: 1rem 1.3rem; background: #fff; border-radius: var(--r); border: 1.5px dashed var(--p3); color: var(--mut); font-weight: 700; }
+  .steps.on { display: flex; flex-wrap: wrap; }
+  .steps span.done { color: var(--ok); }
+  .result { display: none; margin-top: 1.6rem; background: var(--okbg); border: 2px solid var(--ok); border-radius: 20px; padding: 1.4rem 1.6rem; animation: rise .35s ease; }
+  .result.on { display: block; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  .result .cat { color: var(--ok); font-weight: 800; }
+  .result h2 { margin: .2rem 0 .4rem; font-size: 1.8rem; }
+  .svc { display: inline-block; background: var(--p); color: #fff; padding: .05rem .7rem; border-radius: 10px; }
+  .why { color: var(--sub); margin: 0 0 .8rem; font-size: 1.05rem; }
+  .how { background: #fff; border-radius: 12px; padding: .7rem 1rem; font-weight: 800; margin-bottom: .9rem; border: 1.5px solid var(--line); }
+  .how small { display: block; color: var(--mut); font-weight: 700; font-size: .8rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .badge { font-weight: 800; font-size: .9rem; padding: .3rem .8rem; border-radius: 999px; }
+  .b-ok { background: var(--ok); color: #fff; } .b-soon { background: var(--soon); color: #fff; } .b-self { background: var(--self); color: #fff; }
+  .note { font-size: .95rem; color: var(--self); font-weight: 700; }
+  .acts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  .acts .btn { padding: .7rem 1.1rem; font-size: 1rem; }
+  .fine { margin: .9rem 0 0; font-size: .8rem; color: var(--mut); }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: .6rem; }
+  .trio div { background: #fff; border-radius: 14px; padding: .9rem; border: 1.5px solid var(--line); }
+  .trio b { display: block; font-size: 1.15rem; color: var(--p); }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.2rem; }
+  .compare > div { border-radius: var(--r); padding: 1rem 1.2rem; background: #fff; border: 1.5px solid var(--line); }
+  .compare h3 { margin: 0 0 .4rem; font-size: 1rem; }
+  .compare ol { margin: 0; padding-left: 1.2rem; color: var(--sub); }
+  .compare .now h3 { color: var(--mut); } .compare .next h3 { color: var(--ok); }
+  .summary-link { display: inline-block; margin-top: 1.6rem; font-weight: 800; color: var(--p); }
+  /* 복지 흐름 */
+  .bubbles { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0; }
+  .bub { border-radius: 18px; padding: 1rem 1.2rem; font-weight: 700; }
+  .bub small { display: block; font-size: .8rem; margin-bottom: .2rem; }
+  .bub.gray { background: #EFEFEF; color: #666; } .bub.green { background: var(--okbg); border: 2px solid var(--ok); }
+  .bar { height: .7rem; background: var(--pl); border-radius: 999px; overflow: hidden; margin: 1rem 0 .4rem; }
+  .bar i { display: block; height: 100%; background: var(--ok); transition: width .3s; }
+  .stepname { font-weight: 800; color: var(--sub); }
+  .panel { background: #fff; border-radius: 20px; padding: 1.4rem 1.6rem; border: 1.5px solid var(--line); margin-top: .8rem; }
+  .panel h2 { margin: 0 0 1rem; }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+  .opt { text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 1rem; }
+  .opt.on { border-color: var(--ok); background: var(--okbg); }
+  .opt b { display: block; font-size: 1.1rem; } .opt span { color: var(--sub); font-size: .9rem; }
+  .ex { font-size: .7rem; font-weight: 800; color: #fff; background: var(--mut); padding: .05rem .4rem; border-radius: 6px; margin-left: .3rem; vertical-align: middle; }
+  .yn { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--pl); }
+  .yn div { display: flex; gap: .4rem; }
+  .yn button { border: 2px solid var(--line); background: #fff; border-radius: 10px; padding: .35rem 1rem; font-weight: 800; }
+  .yn button.on { background: var(--p); border-color: var(--p); color: #fff; }
+  .verdict { margin-top: 1rem; padding: .8rem 1rem; border-radius: 12px; background: var(--soonbg); font-weight: 700; }
+  .check label { display: flex; gap: .7rem; align-items: center; padding: .7rem 0; border-bottom: 1px solid var(--pl); font-weight: 700; cursor: pointer; }
+  .check input { width: 1.3rem; height: 1.3rem; accent-color: var(--ok); }
+  .check input:checked + span { text-decoration: line-through; color: var(--mut); }
+  .nav2 { display: flex; justify-content: space-between; margin-top: 1.2rem; }
+  .nav2 .btn { padding: .7rem 1.3rem; }
+  .warn { font-size: .85rem; color: var(--mut); margin-top: 1rem; }
+  /* 요약표 */
+  .sumwrap { display: grid; grid-template-columns: 1fr 280px; gap: 1.2rem; margin-top: 1rem; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; }
+  th, td { border: 1px solid var(--line); padding: .75rem .8rem; text-align: center; }
+  th { background: var(--p); color: #fff; }
+  td:first-child { text-align: left; font-weight: 800; background: var(--bg); }
+  .tbd { position: relative; display: inline-block; color: #9a9a9a; background: #f1f1f1; border-radius: 8px; padding: .15rem .6rem; font-weight: 700; font-size: .9rem; cursor: help; }
+  .tbd:hover::after, .tbd:focus::after { content: "이 칸에는 쉬운 말로 된 공식 답변이 들어가면 좋겠습니다"; position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%); width: 15rem; background: var(--ink); color: #fff; padding: .5rem .7rem; border-radius: 10px; font-size: .8rem; z-index: 5; }
+  .rules { display: flex; flex-direction: column; gap: .8rem; }
+  .rules div { background: var(--okbg); border: 2px solid var(--ok); border-radius: 14px; padding: .9rem 1rem; }
+  .rules b { display: block; color: var(--ok); font-size: 1.2rem; }
+  .sumcards { display: none; }
+  .sumcards .sc { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 1rem; margin-bottom: .8rem; }
+  .sumcards .sc h3 { margin: 0 0 .5rem; }
+  .sumcards .row { display: flex; justify-content: space-between; padding: .3rem 0; }
+  footer { text-align: center; color: var(--mut); font-size: .85rem; padding: 2rem 1rem 3rem; }
+  .toast { position: fixed; left: 50%; bottom: 2rem; transform: translateX(-50%) translateY(30px); opacity: 0; visibility: hidden; background: var(--ink); color: #fff; padding: .9rem 1.3rem; border-radius: 14px; font-weight: 700; transition: transform .3s, opacity .3s, visibility .3s; z-index: 30; max-width: 90vw; text-align: center; }
+  .toast.on { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+  /* 초보자 모드 */
+  .beginner { --fs: 22.4px; --ink: #111; --sub: #222; --line: #8a78c6; }
+  .beginner .chips { display: none; }
+  .beginner .bigex { display: grid; }
+  .beginner .result .how { font-size: 1.3rem; border: 3px solid var(--p); }
+  .beginner .result .why { font-size: 1rem; }
+  .beginner .compare { display: none; }
+  .beginner .sumwrap table { display: none; }
+  .beginner .sumcards { display: block; }
+  .beginner .sumwrap { grid-template-columns: 1fr; }
+  @media (max-width: 760px) {
+    h1 { font-size: 2rem; }
+    .trio, .opts, .compare, .bubbles, .bigex { grid-template-columns: 1fr; }
+    .sumwrap { grid-template-columns: 1fr; }
+    .sumwrap table { display: none; }
+    .sumcards { display: block; }
+  }
+</style>
+</head>
+<body>
+<div class="banner" role="note">개선 방향을 설명하기 위한 가상의 UI 시안입니다. 실제 모두의 AI 서비스와 연결되어 있지 않습니다.</div>
+
+<header>
+  <a class="brand" href="#/">모두의 AI</a><span class="tag">개선 시안</span>
+  <nav>
+    <a href="#/" data-v="home">하나의 입구</a>
+    <a href="#/welfare" data-v="welfare">신청 직전까지 안내</a>
+    <a href="#/summary" data-v="summary">한 장 요약표</a>
+  </nav>
+  <button class="toggle" id="beginner" aria-pressed="false" type="button"><span class="sw"></span>초보자 모드</button>
+</header>
+
+<main>
+  <!-- ① 하나의 입구 -->
+  <section class="view" id="v-home">
+    <h1>모두의 AI</h1>
+    <p class="lead">무엇을 도와드릴까요? 어떤 AI를 쓸지 고민하지 마세요.</p>
+    <form class="ask" id="ask">
+      <input id="q" type="text" autocomplete="off" placeholder="예) 서울역에서 부산역까지 기차표를 예매하고 싶어요" aria-label="질문 입력">
+      <button class="btn mic" id="mic" type="button" aria-label="음성으로 질문하기">🎙</button>
+      <button class="btn" type="submit">보내기</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <div class="bigex" id="bigex"></div>
+
+    <div class="steps" id="steps" aria-live="polite">
+      <span>① 질문 읽기</span><span>② 분야 찾기</span><span>③ 맞는 서비스 고르기</span>
+    </div>
+    <div class="result" id="result" aria-live="polite"></div>
+
+    <div class="compare">
+      <div class="now"><h3>지금</h3><ol><li>세 서비스의 차이를 먼저 공부하고</li><li>어디에 물어볼지 직접 고르고</li><li>안 되면 "할 수 없습니다"</li></ol></div>
+      <div class="next"><h3>바뀌면</h3><ol><li>그냥 질문하면</li><li>맞는 서비스로 자동 연결</li><li>아쉬우면 다른 AI에게 다시 묻기</li></ol></div>
+    </div>
+    <a class="summary-link" href="#/summary">무료 범위 · 내 정보, 한눈에 보기 →</a>
+  </section>
+
+  <!-- ② 신청 직전까지 안내 -->
+  <section class="view" id="v-welfare">
+    <h1>신청 직전까지 안내</h1>
+    <p class="lead">AI가 직접 신청하지 못해도, "할 수 없습니다"로 끝내지 않습니다.</p>
+    <div class="bubbles">
+      <div class="bub gray"><small>지금</small>"할 수 없습니다."</div>
+      <div class="bub green"><small>바뀌면</small>"신청은 직접 하셔야 해요. 대신 신청 직전까지 안내해 드릴게요."</div>
+    </div>
+    <div class="bar"><i id="wbar"></i></div>
+    <div class="stepname" id="wname"></div>
+    <div class="panel" id="wpanel"></div>
+    <div class="nav2"><button class="btn ghost" id="wprev" type="button">← 이전</button><button class="btn" id="wnext" type="button">다음 →</button></div>
+    <p class="warn">자격 · 금액은 공식 기관에서 꼭 다시 확인하세요. 화면의 혜택 · 질문 · 서류는 시연용 예시입니다.</p>
+  </section>
+
+  <!-- ③ 한 장 요약표 -->
+  <section class="view" id="v-summary">
+    <h1>한 장 요약표</h1>
+    <p class="lead">무료는 어디까지? 내 정보는? — 세 서비스가 같은 형식으로, 첫 화면에 보여 주면 좋겠습니다.</p>
+    <div class="sumwrap">
+      <div>
+        <table id="sumtable"></table>
+        <div class="sumcards" id="sumcards"></div>
+      </div>
+      <div class="rules">
+        <div><b>같은 형식</b>세 서비스가 똑같은 표로</div>
+        <div><b>쉬운 말</b>약관이 아닌 요약</div>
+        <div><b>첫 화면</b>찾아 들어가지 않아도</div>
+      </div>
+    </div>
+    <p class="warn">"공개 필요" 칸은 확인된 정보를 지어내지 않기 위해 비워 둔 자리입니다.</p>
+  </section>
+</main>
+
+<footer>필로소피 AI 교육 · 「모두의 AI, 이렇게 바뀌면 좋겠습니다」 영상 시연용 가상 시안 · 서비스 정보는 2026.12.14 출시 발표 기준이며 실제와 다를 수 있습니다.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ================================================================
+// 수정하기 쉬운 데이터 — 서비스 정보는 2026.12.14 출시 발표 기준
+// ================================================================
+const SERVICES = {
+  aall: { name: '에이닷올', org: 'SKT 컨소시엄', type: '실행형 AI', how: '☎ 1532-1000 (전화·문자) · 앱 · 웹',
+    howNote: '전화는 통신사 상관없이, 문자는 SKT·RCS 휴대폰' },
+  eum: { name: '이음큐브', org: 'KT 컨소시엄', type: '연결형 AI', how: '지니TV "지니야" · ☎100 · 다음 AI 검색 · 전용 앱',
+    howNote: 'TV는 지니TV가 있어야 해요' },
+  tok: { name: '톡톡박사', org: '카카오 컨소시엄', type: '생활 AI', how: '카카오톡에서 "톡톡박사" 검색 → 친구 추가',
+    howNote: '친구·채팅·더보기 탭, PC·모바일 웹, 음성 대화' },
+};
+// status: ok = 지금 가능 · soon = 준비 중 · self = 직접 하셔야 해요
+const CATS = [
+  { id: 'travel', label: '교통·예매', example: '서울역에서 부산역까지 기차표를 예매하고 싶어요',
+    keys: { 'ktx': 3, '기차': 3, '열차': 3, '승차권': 3, '서울역': 2, '부산역': 2, '예매': 2, '표': 1, '시간표': 2 },
+    cands: [
+      { svc: 'tok', why: '카카오톡 안에서 KTX 조회 · 예매 · 결제까지 이어서 할 수 있어요', st: ['ok', 'self'], note: '결제는 본인 확인이 필요해요' },
+      { svc: 'aall', why: '전화로 시간 조회, 예매 · 결제는 앱에서 할 수 있어요', st: ['ok', 'self'], note: '예매 · 결제는 앱에서' },
+      { svc: 'eum', why: 'KTX는 지금 조회만 돼요. 예매 · 발권은 준비 중이에요', st: ['soon'] },
+    ] },
+  { id: 'call', label: '전화·예약', example: '단골 식당에 토요일 저녁 6시 네 명 예약 전화해 줘',
+    keys: { '예약 전화': 3, '전화해': 2, '대신 전화': 3, '전화 걸': 2, '식당': 3, '병원 예약': 3, '미용실': 3, '예약해': 1 },
+    cands: [
+      { svc: 'aall', why: '앱의 "전화 대신 걸기" — AI가 용건을 정리하면 내가 승인하고, AI가 통화해요', st: ['ok', 'self'], note: '앱에서 승인 필요 · SKT 고객부터' },
+    ] },
+  { id: 'welfare', label: '복지·혜택', example: '첫째가 1월에 태어나는데 받을 수 있는 혜택이 뭐예요?',
+    keys: { '혜택': 3, '복지': 3, '지원금': 3, '수당': 3, '출산': 3, '태어나': 3, '육아': 2, '난방비': 3, '바우처': 3, '받을 수 있': 1, '장학': 2 },
+    cands: [
+      { svc: 'aall', why: '정부 혜택 알리미와 연결해 받을 수 있는 혜택을 찾아 줘요', st: ['ok', 'self'], note: '신청은 직접 하셔야 해요', welfare: true },
+      { svc: 'eum', why: '음성으로 물어보면 지역 맞춤 혜택과 신청 알림을 안내해요', st: ['ok', 'self'], note: '신청은 직접 하셔야 해요', welfare: true },
+      { svc: 'tok', why: '카톡 대화로 혜택을 찾고, 선톡으로 먼저 알려 줘요', st: ['ok', 'self'], note: '신청은 직접 하셔야 해요', welfare: true },
+    ] },
+  { id: 'study', label: '교육·학습', example: '이 수학 문제 사진 풀이해 줘',
+    keys: { '문제': 2, '풀이': 3, '수학': 3, '숙제': 3, '공부': 2, '시험': 2, '과제': 2, '영어': 1 },
+    cands: [
+      { svc: 'eum', why: '콴다와 연결해 문제 사진을 단계별로 풀이해 줘요', st: ['ok'] },
+      { svc: 'tok', why: '카톡 대화로 개념을 물어보고 설명을 들을 수 있어요', st: ['ok'] },
+    ] },
+  { id: 'house', label: '부동산', example: '회사 근처 전세 매물 알려줘',
+    keys: { '전세': 3, '월세': 3, '매물': 3, '부동산': 3, '아파트': 2, '매매': 2, '이사': 2, '집 구': 3 },
+    cands: [
+      { svc: 'eum', why: '직방과 연결해 실제 등록된 전세 · 매매 매물과 가격으로 답해요', st: ['ok'] },
+    ] },
+  { id: 'doc', label: '문서', example: '한글 파일 보고서 맞춤법 고쳐 줘',
+    keys: { '한글 파일': 3, 'hwp': 3, '문서': 3, '보고서': 2, '맞춤법': 3, '고쳐': 1, '서식': 2 },
+    cands: [
+      { svc: 'tok', why: '한글 문서를 고치고, 휴대폰에서 작성까지 할 수 있어요', st: ['ok'] },
+    ] },
+  { id: 'health', label: '건강·약', example: '약봉투 사진 찍었는데 무슨 약이에요?',
+    keys: { '약봉투': 3, '처방': 3, '무슨 약': 3, '복용': 2, '부작용': 2, '약': 1 },
+    cands: [
+      { svc: 'tok', why: '처방전 · 약봉투 사진으로 어떤 약인지, 주의할 점을 알려 줘요', st: ['ok', 'self'], note: '최종 판단은 의사 · 약사와 확인하세요' },
+    ] },
+  { id: 'shop', label: '쇼핑·선물', example: '어머니 생신 선물 골라서 보내고 싶어요',
+    keys: { '선물': 3, '쇼핑': 3, '구매': 2, '사고 싶': 2, '옷': 2, '무신사': 3, '생신': 1 },
+    cands: [
+      { svc: 'tok', why: '선물하기에서 고르고 카톡으로 바로 보낼 수 있어요', st: ['ok', 'self'], note: '결제는 본인 확인이 필요해요' },
+      { svc: 'eum', why: '무신사와 연결해 상품을 찾아 줘요', st: ['ok'] },
+    ] },
+  { id: 'alarm', label: '알림', example: '매일 저녁 8시에 혈압약 먹을 시간 알려줘',
+    keys: { '매일': 2, '시간 알려': 2, '알림': 3, '깨워': 3, '잊지 않게': 3, '아침마다': 2 },
+    cands: [
+      { svc: 'tok', why: '예약 알림 — 정한 시간에 카톡으로 먼저 알려 줘요 (선톡)', st: ['ok'] },
+    ] },
+  { id: 'cert', label: '증명서', example: '주민등록등본 발급받고 싶어요',
+    keys: { '증명서': 3, '등본': 3, '발급': 3, '초본': 3, '가족관계': 3 },
+    cands: [
+      { svc: 'aall', why: '공공 증명서 79종을 앱에서 발급할 수 있어요', st: ['ok', 'self'], note: '앱에서 PASS 본인 인증 필요' },
+      { svc: 'tok', why: '국민연금 증명서 등을 본인 인증 후 받을 수 있어요', st: ['ok', 'self'], note: '본인 인증 필요' },
+    ] },
+];
+const BEGIN = [0, 1, 2, 6]; // 초보자 모드의 큰 예시 버튼 (CATS 순서)
+const ST = { ok: ['b-ok', '✅ 지금 가능'], soon: ['b-soon', '🕓 준비 중'], self: ['b-self', '🙋 직접 하셔야 해요'] };
+
+// ================================================================
+const $ = (s) => document.querySelector(s);
+const toast = (t) => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 2600); };
+
+function classify(text) {
+  const t = text.toLowerCase();
+  let best = null, bestScore = 0;
+  for (const c of CATS) {
+    let s = 0;
+    for (const [k, w] of Object.entries(c.keys)) if (t.includes(k)) s += w;
+    if (s > bestScore) { best = c; bestScore = s; }
+  }
+  return best;
+}
+
+let current = { cat: null, idx: 0 };
+
+function render() {
+  const r = $('#result');
+  const { cat, idx } = current;
+  if (!cat) {
+    r.innerHTML = `<div class="cat">요청 분석: 일반 질문</div>
+      <h2>세 서비스 모두 답할 수 있어요</h2>
+      <p class="why">편한 입구를 고르세요.</p>
+      <div class="trio">${Object.values(SERVICES).map((s) => `<div><b>${s.name}</b>${s.type}<div class="how" style="margin:.5rem 0 0">${s.how}</div></div>`).join('')}</div>
+      <p class="fine">2026.12.14 출시 발표 기준 정보 · 실제와 다를 수 있음</p>`;
+  } else {
+    const c = cat.cands[idx], s = SERVICES[c.svc];
+    r.innerHTML = `<div class="cat">요청 분석: ${cat.label}${cat.cands.length > 1 ? ` · 후보 ${idx + 1}/${cat.cands.length}` : ''}</div>
+      <h2>→ <span class="svc">${s.name}</span>로 연결합니다</h2>
+      <p class="why">${c.why}</p>
+      <div class="how"><small>부르는 방법 · ${s.org}</small>${s.how}<small>${s.howNote}</small></div>
+      <div class="badges">${c.st.map((k) => `<span class="badge ${ST[k][0]}">${ST[k][1]}</span>`).join('')}${c.note ? `<span class="note">${c.note}</span>` : ''}</div>
+      <div class="acts">
+        <button class="btn" type="button" id="go">연결하기</button>
+        <button class="btn ghost" type="button" id="again">↻ 다른 AI에게 다시 묻기</button>
+        ${c.welfare ? '<button class="btn ghost" type="button" id="toWelfare">신청 직전까지 안내받기 →</button>' : ''}
+      </div>
+      <p class="fine">2026.12.14 출시 발표 기준 정보 · 실제와 다를 수 있음</p>`;
+    $('#go').onclick = () => toast('시연용 화면입니다 — 실제 서비스로 연결되지 않습니다');
+    $('#again').onclick = () => {
+      if (cat.cands.length < 2) return toast('이 질문은 지금 이 서비스가 가장 잘 맞아요');
+      current.idx = (idx + 1) % cat.cands.length; render();
+    };
+    if (c.welfare) $('#toWelfare').onclick = () => { location.hash = '#/welfare'; };
+  }
+  r.classList.remove('on'); void r.offsetWidth; r.classList.add('on');
+}
+
+function ask(text) {
+  if (!text.trim()) return toast('질문을 입력해 주세요');
+  const steps = $('#steps'), sp = steps.querySelectorAll('span');
+  $('#result').classList.remove('on');
+  sp.forEach((e) => e.classList.remove('done'));
+  steps.classList.add('on');
+  sp.forEach((e, i) => setTimeout(() => e.classList.add('done'), 250 * (i + 1)));
+  setTimeout(() => { current = { cat: classify(text), idx: 0 }; render(); }, 900);
+}
+
+$('#ask').onsubmit = (e) => { e.preventDefault(); ask($('#q').value); };
+const chips = $('#chips');
+CATS.forEach((c) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = c.label;
+  b.onclick = () => { $('#q').value = c.example; $('#q').focus(); };
+  chips.appendChild(b);
+});
+BEGIN.forEach((i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = CATS[i].example;
+  b.onclick = () => { $('#q').value = CATS[i].example; ask(CATS[i].example); };
+  $('#bigex').appendChild(b);
+});
+
+// 음성 입력 (Web Speech API)
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+$('#mic').onclick = () => {
+  if (!SR) return toast('이 브라우저에서는 음성 입력을 쓸 수 없어요');
+  const rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = true;
+  const m = $('#mic'); m.classList.add('rec');
+  rec.onresult = (e) => { $('#q').value = Array.from(e.results).map((x) => x[0].transcript).join(''); };
+  rec.onend = () => { m.classList.remove('rec'); if ($('#q').value) ask($('#q').value); };
+  rec.onerror = () => { m.classList.remove('rec'); toast('음성을 알아듣지 못했어요. 다시 눌러 주세요'); };
+  rec.start();
+};
+
+// 초보자 모드
+const bt = $('#beginner');
+const setBeginner = (on) => { document.documentElement.classList.toggle("beginner", on); bt.setAttribute('aria-pressed', on); localStorage.setItem('beginner', on ? '1' : ''); };
+bt.onclick = () => setBeginner(bt.getAttribute('aria-pressed') !== 'true');
+const QS = new URLSearchParams(location.search);
+setBeginner(QS.get('mode') === 'easy' || (QS.get('mode') !== 'normal' && localStorage.getItem('beginner') === '1'));
+
+// ================================================================
+// ② 신청 직전까지 안내 (복지 · 혜택 예시)
+const BENEFITS = [
+  { name: '첫만남 이용권', d: '아이가 태어나면 받는 바우처' },
+  { name: '부모급여', d: '영아를 키우는 가정 지원' },
+  { name: '아동수당', d: '아동 양육 지원' },
+];
+const QUESTIONS = ['아이의 출생 신고를 마쳤나요?', '주민등록상 국내에 살고 있나요?', '이 혜택을 이미 신청했나요?'];
+const DOCS = ['신분증', '가족관계를 확인할 수 있는 서류', '받을 통장 사본'];
+const W = { step: 0, pick: null, ans: [null, null, null] };
+const WNAMES = ['1. 혜택 찾기', '2. 자격 확인', '3. 필요 서류', '4. 신청 화면 연결'];
+
+function renderW() {
+  $('#wbar').style.width = `${(W.step + 1) * 25}%`;
+  $('#wname').textContent = `${W.step + 1}/4 · ${WNAMES[W.step]}`;
+  const p = $('#wpanel');
+  if (W.step === 0) {
+    p.innerHTML = `<h2>받을 수 있는 혜택을 찾았어요</h2><div class="opts">${BENEFITS.map((b, i) =>
+      `<button type="button" class="opt ${W.pick === i ? 'on' : ''}" data-i="${i}"><b>${b.name}<span class="ex">예시</span></b><span>${b.d}</span></button>`).join('')}</div>`;
+    p.querySelectorAll('.opt').forEach((b) => b.onclick = () => { W.pick = +b.dataset.i; renderW(); });
+  } else if (W.step === 1) {
+    const done = W.ans.every((a) => a !== null);
+    let v = '';
+    if (done) v = W.ans[2] ? '이미 신청하셨다면, 공식 화면에서 진행 상황을 확인해 보세요.'
+      : (W.ans[0] && W.ans[1]) ? '받으실 가능성이 있어요. 최종 자격은 공식 기관에서 확인됩니다.'
+      : '조건을 한 번 더 확인해 볼 필요가 있어요. 공식 기관 상담을 권해 드려요.';
+    p.innerHTML = `<h2>${BENEFITS[W.pick ?? 0].name} — 예 / 아니오로만 답해 주세요</h2>${QUESTIONS.map((q, i) =>
+      `<div class="yn"><span>${q}</span><div><button type="button" data-i="${i}" data-v="1" class="${W.ans[i] === true ? 'on' : ''}">예</button><button type="button" data-i="${i}" data-v="0" class="${W.ans[i] === false ? 'on' : ''}">아니오</button></div></div>`).join('')}
+      ${v ? `<div class="verdict">${v}</div>` : ''}<p class="warn">개인정보(이름 · 주민번호 등)는 묻지 않습니다.</p>`;
+    p.querySelectorAll('.yn button').forEach((b) => b.onclick = () => { W.ans[+b.dataset.i] = b.dataset.v === '1'; renderW(); });
+  } else if (W.step === 2) {
+    p.innerHTML = `<h2>준비할 서류 <span class="ex">예시 · 혜택마다 다름</span></h2><div class="check">${DOCS.map((d) =>
+      `<label><input type="checkbox"><span>${d}</span></label>`).join('')}</div>`;
+  } else {
+    p.innerHTML = `<h2>이제 공식 화면에서 신청만 하시면 돼요</h2>
+      <p class="why">혜택 찾기 → 자격 확인 → 서류 준비까지 끝났어요. 신청은 본인 인증 후 직접 하셔야 해요.</p>
+      <button class="btn" type="button" id="official" style="padding:.9rem 1.4rem">공식 신청 화면으로 →</button>`;
+    $('#official').onclick = () => toast('시연용 — 실제로는 정부24 · 복지로 등 공식 화면으로 연결됩니다');
+  }
+  $('#wprev').style.visibility = W.step ? 'visible' : 'hidden';
+  $('#wnext').style.visibility = W.step < 3 ? 'visible' : 'hidden';
+}
+$('#wprev').onclick = () => { W.step = Math.max(0, W.step - 1); renderW(); };
+$('#wnext').onclick = () => {
+  if (W.step === 0 && W.pick === null) return toast('혜택을 하나 골라 주세요');
+  if (W.step === 1 && W.ans.some((a) => a === null)) return toast('세 질문에 모두 답해 주세요');
+  W.step = Math.min(3, W.step + 1); renderW();
+};
+
+// ================================================================
+// ③ 한 장 요약표 — 확인되지 않은 정보는 지어내지 않고 "공개 필요"로 둔다
+const ROWS = ['이용료 · 무료 범위', '통화료 · 데이터 요금', '통신사 · 기기 조건', '대화 보관 기간', '학습에 쓰는지 (끄는 방법)', '내 기록 지우는 법', '사업 기간 이후 계획'];
+const KEYS = ['aall', 'eum', 'tok'];
+const tbd = '<span class="tbd" tabindex="0">공개 필요</span>';
+$('#sumtable').innerHTML = `<tr><th>항목</th>${KEYS.map((k) => `<th>${SERVICES[k].name}</th>`).join('')}</tr>` +
+  ROWS.map((r) => `<tr><td>${r}</td>${KEYS.map(() => `<td>${tbd}</td>`).join('')}</tr>`).join('');
+$('#sumcards').innerHTML = KEYS.map((k) => `<div class="sc"><h3>${SERVICES[k].name}</h3>${ROWS.map((r) => `<div class="row"><span>${r}</span>${tbd}</div>`).join('')}</div>`).join('');
+
+// ================================================================
+// 화면 전환 (#/ · #/welfare · #/summary)
+function route() {
+  const v = ({ '#/welfare': 'welfare', '#/summary': 'summary' })[location.hash] || 'home';
+  document.querySelectorAll('.view').forEach((e) => e.classList.toggle('on', e.id === `v-${v}`));
+  document.querySelectorAll('nav a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
+  if (v === 'welfare') renderW();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+// 주소에 ?q=질문 을 붙이면 바로 물어본다 (시연·공유용)
+if (QS.get('q')) { $('#q').value = QS.get('q'); ask(QS.get('q')); }
+</script>
+</body>
+</html>
